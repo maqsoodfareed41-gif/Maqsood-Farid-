@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maqsood Farid — Full-Stack SaaS Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #050c1f;
+    --navy2: #0a1530;
+    --navy3: #0f1e40;
+    --orange: #ff6b2b;
+    --orange2: #ff8c55;
+    --blue: #3b82f6;
+    --blue2: #60a5fa;
+    --white: #f0f4ff;
+    --muted: rgba(200,215,255,0.55);
+    --border: rgba(255,255,255,0.08);
+    --card-bg: rgba(255,255,255,0.04);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── BLOBS ── */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .blob-orange { background: radial-gradient(circle, #ff6b2b, #ff3d00); }
+  .blob-blue   { background: radial-gradient(circle, #3b82f6, #1d4ed8); }
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(30px,20px) scale(1.06); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5%;
+    background: rgba(5,12,31,0.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--orange), var(--blue2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.88rem; font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--orange); color: #fff;
+    padding: 0.5rem 1.3rem; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 22px; height: 1.5px; background: var(--white); display: block; }
+
+  /* ── SECTIONS ── */
+  section { position: relative; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 90px;
+    overflow: hidden;
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 760px;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,107,43,0.12);
+    border: 1px solid rgba(255,107,43,0.3);
+    color: var(--orange2); font-size: 0.8rem; font-weight: 500;
+    padding: 0.35rem 1rem; border-radius: 100px;
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.04em;
+  }
+  .hero-tag .dot { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  h1 .accent {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--blue2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted);
+    max-width: 520px; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--orange), #e63c00);
+    color: #fff; padding: 0.75rem 2rem; border-radius: 100px;
+    font-weight: 500; font-size: 0.95rem; text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--white);
+    padding: 0.75rem 2rem; border-radius: 100px;
+    font-weight: 400; font-size: 0.95rem; text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-family: var(--font-display); font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--orange), var(--blue2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTION HEADINGS ── */
+  .section-eyebrow {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+    color: var(--orange2); text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; max-width: 500px; font-weight: 300; }
+
+  /* ── ABOUT ── */
+  #about { padding: 7rem 0; }
+  .about-grid { display: grid; grid-template-columns: 260px 1fr 1fr; gap: 2.5rem; align-items: start; margin-top: 3rem; }
+  .about-photo { position: relative; }
+  .about-photo img { width: 100%; border-radius: 20px; object-fit: cover; aspect-ratio: 3/4; border: 1px solid var(--border); display: block; }
+  .about-photo-badge { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: rgba(5,12,31,0.88); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 100px; padding: 0.4rem 1rem; white-space: nowrap; font-size: 0.76rem; color: var(--white); display: flex; align-items: center; gap: 6px; }
+  .about-text p { color: var(--muted); font-weight: 300; margin-bottom: 1rem; font-size: 1rem; }
+  .about-text p strong { color: var(--white); font-weight: 500; }
+  .skills-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .skill-tag {
+    background: var(--card-bg); border: 1px solid var(--border);
+    color: var(--muted); font-size: 0.8rem; padding: 0.3rem 0.85rem;
+    border-radius: 100px; transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--orange); color: var(--white); }
+  .about-visual {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px; padding: 2rem;
+    backdrop-filter: blur(10px);
+  }
+  .about-visual .av-row {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-visual .av-row:last-child { border-bottom: none; }
+  .av-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .av-label { font-size: 0.88rem; color: var(--white); font-weight: 500; }
+  .av-val { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── PROJECTS ── */
+  #projects { padding: 7rem 0; }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--orange), var(--blue));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: rgba(255,255,255,0.18); transform: translateY(-4px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(255,107,43,0.07), rgba(59,130,246,0.07));
+  }
+  .project-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.25rem 0.7rem; border-radius: 100px; margin-bottom: 1.2rem;
+  }
+  .tag-saas { background: rgba(255,107,43,0.15); color: var(--orange2); }
+  .tag-ai   { background: rgba(59,130,246,0.15); color: var(--blue2); }
+  .tag-ecom { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+  .tag-app  { background: rgba(168,85,247,0.15); color: #c4b5fd; }
+  .project-card h3 {
+    font-family: var(--font-display); font-size: 1.3rem;
+    font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.02em;
+  }
+  .project-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; margin-bottom: 1.2rem; }
+  .tech-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech-badge {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    color: var(--muted); font-size: 0.72rem;
+    padding: 0.2rem 0.6rem; border-radius: 6px;
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--orange2); font-size: 0.82rem; font-weight: 500;
+    text-decoration: none; margin-top: 1.2rem;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 10px; }
+
+  /* ── SERVICES ── */
+  #services { padding: 7rem 0; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .service-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .service-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
+  .service-icon {
+    width: 50px; height: 50px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.3rem;
+  }
+  .service-card h3 {
+    font-family: var(--font-display); font-size: 1.05rem;
+    font-weight: 700; margin-bottom: 0.6rem;
+  }
+  .service-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
+  .service-list { list-style: none; margin-top: 1rem; }
+  .service-list li {
+    color: var(--muted); font-size: 0.82rem; padding: 0.3rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service-list li:last-child { border-bottom: none; }
+  .service-list li::before { content: '→'; color: var(--orange2); font-size: 0.75rem; }
+
+  /* ── CONTACT ── */
+  #contact { padding: 7rem 0 5rem; }
+  .contact-box {
+    background: linear-gradient(135deg, rgba(255,107,43,0.08), rgba(59,130,246,0.08));
+    border: 1px solid var(--border);
+    border-radius: 28px; padding: 4rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .contact-box h2 { margin-bottom: 0.8rem; }
+  .contact-box p { color: var(--muted); font-weight: 300; max-width: 420px; margin: 0 auto 2.5rem; }
+  .contact-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-wa {
+    background: #25D366; color: #fff;
+    padding: 0.75rem 1.8rem; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .btn-wa:hover { opacity: 0.88; }
+  .btn-fiverr {
+    background: #1dbf73; color: #fff;
+    padding: 0.75rem 1.8rem; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .btn-fiverr:hover { opacity: 0.88; }
+  .btn-li {
+    background: #0077b5; color: #fff;
+    padding: 0.75rem 1.8rem; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .btn-li:hover { opacity: 0.88; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 5%; text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.82rem;
+  }
+  footer a { color: var(--orange2); text-decoration: none; }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ── TYPING ANIMATION ── */
+  .typed-wrap { display: inline-block; }
+  .typed-cursor { color: var(--orange); animation: blink 1s step-end infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── FADE IN ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .services-grid { grid-template-columns: 1fr; }
+    .contact-box { padding: 2.5rem 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">MQ.</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/923057044112" class="nav-cta" target="_blank">Hire Me</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- blobs -->
+  <div class="blob blob-orange" style="width:500px;height:500px;top:-100px;right:-80px;animation-duration:14s;"></div>
+  <div class="blob blob-blue"   style="width:400px;height:400px;bottom:0px;left:-100px;animation-duration:10s;animation-direction:alternate-reverse;"></div>
+
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Available for freelance projects
+      </div>
+
+      <h1>
+        I build<br>
+        <span class="accent"><span class="typed-wrap" id="typed"></span><span class="typed-cursor">|</span></span><br>
+        products.
+      </h1>
+
+      <p class="hero-sub">
+        Full-Stack SaaS Developer & AI Tools Builder from Lahore, Pakistan.
+        I turn ideas into working web products — fast, with AI-powered development.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="https://wa.me/923057044112" target="_blank" class="btn-ghost">WhatsApp Me →</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div>
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">4</div>
+          <div class="stat-label">SaaS Products</div>
+        </div>
+        <div>
+          <div class="stat-num">AI</div>
+          <div class="stat-label">First Developer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="fade-up">
+      <p class="section-eyebrow">About Me</p>
+      <h2>Engineer. Builder.<br>AI Tools Practitioner.</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-photo fade-up">
+        <img src="data:image/jpeg;base64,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" alt="Maqsood Farid — Full-Stack SaaS Developer">
+        <div class="about-photo-badge"><span style="width:7px;height:7px;background:#22c55e;border-radius:50%;flex-shrink:0"></span>Available for work</div>
+      </div>
+      <div class="about-text fade-up">
+        <p>I'm a <strong>Lahore-based full-stack developer</strong> with 3+ years of experience building WordPress sites, SaaS products, and AI-powered web tools. I specialize in turning ideas into working products fast — using modern tech stacks and AI-powered development workflows.</p>
+        <p>Currently pursuing <strong>BSc Computer Science at Virtual University of Pakistan</strong> (2024–2028), while actively building and shipping real products. Also working as a <strong>Web Development Specialist at Microsoft</strong>.</p>
+        <p>I use tools like <strong>OpenAI Codex, Claude API, and Emergent AI</strong> to build 3x faster than traditional development — delivering more value to clients in less time.</p>
+
+        <div class="skills-list">
+          <span class="skill-tag">WordPress</span>
+          <span class="skill-tag">WooCommerce</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Stripe</span>
+          <span class="skill-tag">Claude API</span>
+          <span class="skill-tag">OpenAI Codex</span>
+          <span class="skill-tag">Elementor Pro</span>
+          <span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">Node.js</span>
+        </div>
+      </div>
+
+      <div class="about-visual fade-up">
+        <div class="av-row">
+          <div class="av-icon" style="background:rgba(255,107,43,0.15)">🌍</div>
+          <div>
+            <div class="av-label">Location</div>
+            <div class="av-val">Lahore, Pakistan</div>
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-icon" style="background:rgba(59,130,246,0.15)">💼</div>
+          <div>
+            <div class="av-label">Availability</div>
+            <div class="av-val">Open to freelance & remote work</div>
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-icon" style="background:rgba(16,185,129,0.15)">🚀</div>
+          <div>
+            <div class="av-label">Primary Focus</div>
+            <div class="av-val">SaaS Development & AI Integration</div>
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-icon" style="background:rgba(168,85,247,0.15)">🎓</div>
+          <div>
+            <div class="av-label">Education</div>
+            <div class="av-val">BSc CS — Virtual University</div>
+          </div>
+        </div>
+        <div class="av-row">
+          <div class="av-icon" style="background:rgba(255,107,43,0.15)">⚡</div>
+          <div>
+            <div class="av-label">Superpower</div>
+            <div class="av-val">Build products 3x faster with AI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <!-- blobs -->
+  <div class="blob blob-orange" style="width:350px;height:350px;top:50%;right:-80px;opacity:0.2;animation-duration:16s;"></div>
+
+  <div class="container">
+    <div class="fade-up">
+      <p class="section-eyebrow">Projects</p>
+      <h2>Things I've built<br>that actually work.</h2>
+      <p class="section-sub">Real products, live deployments, and tools that solve real problems.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Featured -->
+      <div class="project-card featured fade-up">
+        <span class="project-tag tag-saas">SaaS Product · Featured</span>
+        <h3>ChatSite AI</h3>
+        <p>AI chatbot SaaS platform with Stripe billing, analytics dashboard, embeddable widget, and MongoDB backend. Built for businesses to deploy intelligent customer support — fully automated, subscription-based. 14/14 features delivered and tested.</p>
+        <div class="tech-badges">
+          <span class="tech-badge">React</span>
+          <span class="tech-badge">FastAPI</span>
+          <span class="tech-badge">MongoDB</span>
+          <span class="tech-badge">Stripe</span>
+          <span class="tech-badge">Claude API</span>
+          <span class="tech-badge">Railway</span>
+          <span class="tech-badge">Hostinger</span>
+        </div>
+        <a href="#contact" class="project-link">Request Demo →</a>
+      </div>
+
+      <div class="project-card fade-up">
+        <span class="project-tag tag-ai">AI Writing Tool</span>
+        <h3>QuillAI</h3>
+        <p>AI-powered writing assistant with live Claude API integration. Features content generation, tone adjustment, and one-click export. Built for content creators and marketers.</p>
+        <div class="tech-badges">
+          <span class="tech-badge">Next.js</span>
+          <span class="tech-badge">Claude API</span>
+          <span class="tech-badge">Tailwind</span>
+        </div>
+        <a href="#contact" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card fade-up">
+        <span class="project-tag tag-ai">Bilingual SaaS</span>
+        <h3>Legal Doc Explainer</h3>
+        <p>Bilingual Urdu/English legal document explainer built in Next.js. Simplifies complex legal language for Pakistani users — complete codebase delivered.</p>
+        <div class="tech-badges">
+          <span class="tech-badge">Next.js</span>
+          <span class="tech-badge">AI API</span>
+          <span class="tech-badge">Urdu NLP</span>
+        </div>
+        <a href="#contact" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card fade-up">
+        <span class="project-tag tag-ecom">Luxury E-Commerce</span>
+        <h3>Noir Essence</h3>
+        <p>High-end perfume brand landing page with 3D effects, countdown timer, WhatsApp integration, and scroll animations. Designed for the Pakistani luxury market.</p>
+        <div class="tech-badges">
+          <span class="tech-badge">HTML/CSS/JS</span>
+          <span class="tech-badge">WooCommerce</span>
+          <span class="tech-badge">Elementor Pro</span>
+        </div>
+        <a href="#contact" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card fade-up">
+        <span class="project-tag tag-app">PWA Apps</span>
+        <h3>Urdu AI Apps Suite</h3>
+        <p>Series of AI-powered Progressive Web Apps for Urdu-speaking audiences: RoastMe Urdu, Status Maker Urdu, Kal Kya Hoga AI — published on Google Play Store.</p>
+        <div class="tech-badges">
+          <span class="tech-badge">PWA</span>
+          <span class="tech-badge">React</span>
+          <span class="tech-badge">AI API</span>
+          <span class="tech-badge">Google Play</span>
+        </div>
+        <a href="#contact" class="project-link">View Apps →</a>
+      </div>
+
+      <div class="project-card fade-up">
+        <span class="project-tag tag-ecom">Travel · WordPress</span>
+        <h3>Alpenia Travel Austria</h3>
+        <p>Full WordPress website for a German travel agency based in Austria. Built with Elementor Pro — featuring destination pages, visa support section, WhatsApp booking, and multilingual-ready layout. Live client project.</p>
+        <div class="tech-badges">
+          <span class="tech-badge">WordPress</span>
+          <span class="tech-badge">Elementor Pro</span>
+          <span class="tech-badge">WooCommerce</span>
+          <span class="tech-badge">Jeg Kit Pro</span>
+        </div>
+        <a href="https://alpeniatravel.com" target="_blank" class="project-link">Visit Live Site →</a>
+      </div>
+
+      <div class="project-card fade-up">
+        <span class="project-tag tag-ecom">Perfume · E-Commerce</span>
+        <h3>Edooria — Luxury Perfumes</h3>
+        <p>Full WooCommerce store for a premium perfume brand. Custom product pages, Elementor Pro design, mobile-optimized checkout, and WhatsApp integration for the Pakistani market. Live client project.</p>
+        <div class="tech-badges">
+          <span class="tech-badge">WordPress</span>
+          <span class="tech-badge">WooCommerce</span>
+          <span class="tech-badge">Elementor Pro</span>
+          <span class="tech-badge">WhatsApp</span>
+        </div>
+        <a href="https://edooria.com" target="_blank" class="project-link">Visit Live Site →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="fade-up">
+      <p class="section-eyebrow">Services</p>
+      <h2>What I can<br>build for you.</h2>
+      <p class="section-sub">From WordPress to full SaaS products — AI-accelerated delivery.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon" style="background:rgba(255,107,43,0.12)">🔧</div>
+        <h3>WordPress & WooCommerce</h3>
+        <p>Custom WordPress builds that go beyond themes — plugins, stores, and performance-optimized sites.</p>
+        <ul class="service-list">
+          <li>Custom plugin development</li>
+          <li>WooCommerce stores</li>
+          <li>Elementor Pro builds</li>
+          <li>Speed optimization</li>
+          <li>24h delivery available</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon" style="background:rgba(59,130,246,0.12)">🚀</div>
+        <h3>SaaS & Web App Dev</h3>
+        <p>Full-stack SaaS products from idea to deployment — with auth, payments, and dashboards.</p>
+        <ul class="service-list">
+          <li>React + Next.js frontend</li>
+          <li>FastAPI backend</li>
+          <li>MongoDB / PostgreSQL</li>
+          <li>Stripe billing</li>
+          <li>MVP in 7 days</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon" style="background:rgba(168,85,247,0.12)">🤖</div>
+        <h3>AI Integration</h3>
+        <p>Add intelligence to your product — chatbots, content generators, and automation workflows.</p>
+        <ul class="service-list">
+          <li>Claude API integration</li>
+          <li>OpenAI / GPT tools</li>
+          <li>AI chatbot systems</li>
+          <li>Workflow automation</li>
+          <li>Bilingual AI (Urdu/English)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-box fade-up" style="position:relative;overflow:hidden;">
+      <div class="blob blob-orange" style="width:300px;height:300px;top:-50px;right:-50px;opacity:0.15;"></div>
+      <div class="blob blob-blue"   style="width:280px;height:280px;bottom:-60px;left:-60px;opacity:0.15;animation-direction:alternate-reverse;"></div>
+      <div style="position:relative;z-index:1;">
+        <p class="section-eyebrow" style="text-align:center;">Let's Work Together</p>
+        <h2>Ready to build<br>something great?</h2>
+        <p>Available for freelance projects, SaaS collaborations, WordPress work, and AI integrations. Let's talk.</p>
+        <div class="contact-btns">
+          <a href="https://wa.me/923057044112" target="_blank" class="btn-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.139.565 4.147 1.547 5.887L.057 23.116a.75.75 0 00.919.919l5.229-1.49A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.944 9.944 0 01-5.163-1.447.75.75 0 00-.565-.081l-3.67 1.045 1.045-3.67a.75.75 0 00-.081-.565A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/in/maqsoodfarid-0385263ab" target="_blank" class="btn-li">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="mailto:maqsoodfareed41@gmail.com" class="btn-primary" style="display:flex;align-items:center;gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+            Email Me
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built with AI. Powered by ambition. &copy; 2026 <a href="#">Maqsood Farid</a> — Lahore, Pakistan.</p>
+</footer>
+
+<script>
+// Typing animation
+const words = ['AI-powered', 'SaaS', 'WordPress', 'full-stack', 'money-making'];
+let wi = 0, ci = 0, deleting = false;
+const el = document.getElementById('typed');
+
+function type() {
+  const word = words[wi];
+  if (!deleting) {
+    el.textContent = word.slice(0, ++ci);
+    if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+  } else {
+    el.textContent = word.slice(0, --ci);
+    if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+  }
+  setTimeout(type, deleting ? 60 : 110);
+}
+type();
+
+// Fade on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// Mobile menu
+let menuOpen = false;
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  const links = document.querySelector('.nav-links');
+  links.style.display = menuOpen ? 'flex' : 'none';
+  if (menuOpen) {
+    Object.assign(links.style, {
+      position:'fixed', top:'60px', left:'0', right:'0',
+      flexDirection:'column', background:'rgba(5,12,31,0.97)',
+      backdropFilter:'blur(20px)', padding:'2rem',
+      borderBottom:'1px solid rgba(255,255,255,0.08)', zIndex:'99', gap:'1.5rem'
+    });
+  }
+}
+</script>
+</body>
+</html>
